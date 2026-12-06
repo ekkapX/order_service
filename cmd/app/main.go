@@ -3,11 +3,6 @@ package main
 import (
 	"context"
 	"fmt"
-	"os"
-	"os/signal"
-	"sync"
-	"syscall"
-
 	"l0/internal/application/usecases"
 	"l0/internal/application/validation"
 	"l0/internal/infrastructure/cache"
@@ -17,6 +12,10 @@ import (
 	"l0/internal/infrastructure/http/server"
 	"l0/internal/infrastructure/messaging/kafka"
 	"l0/internal/infrastructure/persistence/postgres"
+	"os"
+	"os/signal"
+	"sync"
+	"syscall"
 
 	"go.uber.org/zap"
 )
@@ -73,7 +72,8 @@ func main() {
 	go kafka.ConsumeOrders(ctx, wg, cfg.Kafka.Broker, cfg.Kafka.Topic, cfg.Kafka.GroupID, saveOrderUC, logger)
 
 	orderHandler := handlers.NewOrderHandler(getOrderUC, logger)
-	serverHTTP := server.NewServer(orderHandler, logger)
+	healthHandler := handlers.NewHealthHandler(sqldb, logger)
+	serverHTTP := server.NewServer(orderHandler, healthHandler, logger)
 
 	go func() {
 		if err := serverHTTP.Start(cfg.HTTP.Port); err != nil {

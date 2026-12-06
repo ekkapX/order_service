@@ -2,10 +2,9 @@ package handlers
 
 import (
 	"errors"
-	"net/http"
-
 	"l0/internal/domain/model"
 	"l0/internal/domain/repository"
+	"net/http"
 
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"

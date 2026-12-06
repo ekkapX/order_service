@@ -3,10 +3,9 @@ package server
 import (
 	"context"
 	"errors"
+	"l0/internal/infrastructure/http/handlers"
 	"net/http"
 	"time"
-
-	"l0/internal/infrastructure/http/handlers"
 
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
@@ -18,7 +17,7 @@ type Server struct {
 	logger     *zap.Logger
 }
 
-func NewServer(orderHandler *handlers.OrderHandler, logger *zap.Logger) *Server {
+func NewServer(orderHandler *handlers.OrderHandler, healthHandler *handlers.HealthHandler, logger *zap.Logger) *Server {
 	gin.SetMode(gin.ReleaseMode)
 	r := gin.New()
 	if err := r.SetTrustedProxies(nil); err != nil {
@@ -31,17 +30,19 @@ func NewServer(orderHandler *handlers.OrderHandler, logger *zap.Logger) *Server 
 		logger: logger,
 		Router: r,
 	}
-	server.setupRoutes(*orderHandler)
+	server.setupRoutes(orderHandler, healthHandler)
 	return server
 }
 
-func (s *Server) setupRoutes(orderHandler handlers.OrderHandler) {
+func (s *Server) setupRoutes(orderHandler *handlers.OrderHandler, healthHandler *handlers.HealthHandler) {
 	s.Router.Static("/web", "./web")
 	s.Router.GET("/", func(c *gin.Context) {
 		c.File("./web/index.html")
 	})
 
-	s.Router.GET("/order/:order_uid", orderHandler.GetByUID)
+	s.Router.GET("/orders/:order_uid", orderHandler.GetByUID)
+	s.Router.GET("/healthz", healthHandler.GetHealthz)
+	s.Router.GET("/readyz", healthHandler.GetReadyz)
 }
 
 func (s *Server) Start(addr string) error {
