@@ -7,6 +7,8 @@ RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o server ./cmd/app/main.
 
 
 FROM alpine:3.21
+WORKDIR /app
 COPY --from=builder /app/server server
+COPY --from=builder /app/web ./web
 COPY wait-for-it.sh .
 ENTRYPOINT ["./server"]
