@@ -5,14 +5,13 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"l0/internal/domain/model"
+	"l0/internal/infrastructure/config"
 	"math/rand/v2"
 	"os"
 	"os/signal"
 	"syscall"
 	"time"
-
-	"l0/internal/domain/model"
-	"l0/internal/infrastructure/config"
 
 	"github.com/brianvoe/gofakeit/v7"
 	"github.com/segmentio/kafka-go"
@@ -98,7 +97,7 @@ func sendOrder(ctx context.Context, writer *kafka.Writer, logger *zap.Logger) er
 }
 
 func sendGarbage(ctx context.Context, writer *kafka.Writer) error {
-	garbage := []byte(fmt.Sprintf(`{"uid: "%s", "broken": true,`, gofakeit.UUID()))
+	garbage := fmt.Appendf(nil, `{"uid: "%s", "broken": true,`, gofakeit.UUID())
 
 	return writer.WriteMessages(ctx, kafka.Message{
 		Key:   []byte(gofakeit.UUID()),

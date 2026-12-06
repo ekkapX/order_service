@@ -36,7 +36,7 @@
             resultDiv.classList.remove('error');
             resultDiv.innerText = 'Loading...';
             try {
-                const response = await fetch(`/order/${orderUid}`);
+                const response = await fetch(`/orders/${orderUid}`);
                 if (!response.ok) {
                     const error = await response.json();
                     throw new Error(error.error || 'Failed to fetch order');
