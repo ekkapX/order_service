@@ -4,13 +4,12 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"net/http"
-	"net/http/httptest"
-	"testing"
-
 	"l0/internal/domain/model"
 	"l0/internal/domain/repository/mocks"
 	"l0/internal/infrastructure/http/handlers"
+	"net/http"
+	"net/http/httptest"
+	"testing"
 
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
@@ -52,14 +51,13 @@ func TestOrderHandler_GetByUID_Success(t *testing.T) {
 		Times(1)
 
 	ctx := context.Background()
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "/order/"+uid, nil)
-	require.NoError(t, err)
+	req := httptest.NewRequestWithContext(ctx, http.MethodGet, "/order/"+uid, http.NoBody)
 	router.ServeHTTP(w, req)
 
 	assert.Equal(t, http.StatusOK, w.Code)
 
 	var result model.Order
-	err = json.Unmarshal(w.Body.Bytes(), &result)
+	err := json.Unmarshal(w.Body.Bytes(), &result)
 	require.NoError(t, err)
 	assert.Equal(t, uid, result.OrderUID)
 	assert.Equal(t, "TRACK-SUCCESS", result.TrackNumber)
@@ -77,8 +75,7 @@ func TestOrderHandler_GetByUID_NotFound(t *testing.T) {
 		Times(1)
 
 	ctx := context.Background()
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "/order/"+uid, nil)
-	require.NoError(t, err)
+	req := httptest.NewRequestWithContext(ctx, http.MethodGet, "/order/"+uid, http.NoBody)
 	router.ServeHTTP(w, req)
 
 	assert.Equal(t, http.StatusNotFound, w.Code)
@@ -97,8 +94,7 @@ func TestOrderHandler_GetByUID_InternalError(t *testing.T) {
 		Times(1)
 
 	ctx := context.Background()
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "/order/"+uid, nil)
-	require.NoError(t, err)
+	req := httptest.NewRequestWithContext(ctx, http.MethodGet, "/order/"+uid, http.NoBody)
 	router.ServeHTTP(w, req)
 
 	assert.Equal(t, http.StatusInternalServerError, w.Code)

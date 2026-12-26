@@ -5,7 +5,6 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
-
 	"l0/internal/domain/model"
 
 	_ "github.com/jackc/pgx/v5/stdlib"
@@ -173,6 +172,11 @@ func GetOrder(ctx context.Context, dbConn *sql.DB, orderUID string, logger *zap.
 		}
 		order.Items = append(order.Items, item)
 	}
+
+	if err := rows.Err(); err != nil {
+		return model.Order{}, err
+	}
+
 	logger.Info("Order retrieved from DB", zap.String("order_uid", orderUID))
 	return order, nil
 }
