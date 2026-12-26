@@ -5,13 +5,14 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  test:
-    name: test
+  unit:
+    name: unit tests
     runs-on: ubuntu-latest
     steps:
       - name: checkout
@@ -22,8 +23,24 @@ jobs:
         with:
           go-version-file: './go.mod'
 
-      - name: test
+      - name: tests unit
         run: go test -race ./...
+
+  integration:
+    name: integration tests
+    runs-on: ubuntu-latest
+    needs: [unit, golangci]
+    steps:
+      - name: checkout
+        uses: actions/checkout@v7
+
+      - name: setup go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: './go.mod'
+
+      - name: tests integration
+        run: go test -race -tags=integration ./...
 
   golangci:
     name: lint
@@ -41,11 +58,4 @@ jobs:
         uses: golangci/golangci-lint-action@v9
         with:
           version: v2.16
-
-
-        
-    
-
-
-
-
+          args: --build-tags=integration

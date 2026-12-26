@@ -1,14 +1,15 @@
+//go:build integration
+
 package postgres
 
 import (
 	"context"
 	"database/sql"
 	"fmt"
+	"l0/internal/domain/model"
 	"os"
 	"strings"
 	"testing"
-
-	"l0/internal/domain/model"
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 
