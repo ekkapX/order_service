@@ -74,6 +74,7 @@ func main() {
 }
 
 func produce(ctx context.Context, writer *kafka.Writer, logger *zap.Logger) error {
+	//nolint:gosec // used only for simulating bad test data, not security-sensitive
 	if rand.Float64() < *badDataRate {
 		return sendGarbage(ctx, writer)
 	}

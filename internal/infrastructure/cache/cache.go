@@ -6,9 +6,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"time"
-
 	"l0/internal/domain/model"
+	"time"
 
 	"github.com/go-redis/redis/v8"
 	"go.uber.org/zap"
@@ -126,6 +125,10 @@ func (c *Cache) RestoreFromDB(ctx context.Context, dbConn *sql.DB) error {
 		order.Items = []model.Item{}
 		ordersMap[order.OrderUID] = &order
 		orderUIDs = append(orderUIDs, order.OrderUID)
+	}
+
+	if err := rows.Err(); err != nil {
+		return err
 	}
 
 	if len(orderUIDs) == 0 {
