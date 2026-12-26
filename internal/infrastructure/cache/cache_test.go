@@ -1,10 +1,11 @@
+//go:build integration
+
 package cache
 
 import (
 	"context"
-	"testing"
-
 	"l0/internal/domain/model"
+	"testing"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
