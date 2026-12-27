@@ -1,10 +1,10 @@
 # Order Service
 
-![Go](https://img.shields.io/badge/Go-1.25-00ADD8?logo=go&logoColor=white)
+![Go](https://img.shields.io/badge/Go-1.25.1-00ADD8?logo=go&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
-![Kafka](https://img.shields.io/badge/Kafka-3.3-231F20?logo=apachekafka&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-4169E1?logo=postgresql&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-7-DC382D?logo=redis&logoColor=white)
+![Kafka](https://img.shields.io/badge/Kafka-4.4-231F20?logo=apachekafka&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-19-4169E1?logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-9-DC382D?logo=redis&logoColor=white)
 
 Микросервис обработки заказов на Go, построенный по принципам чистой архитектуры. Сервис потребляет заказы из Kafka, валидирует их, сохраняет в PostgreSQL и кэширует в Redis для быстрого чтения по HTTP.
 
