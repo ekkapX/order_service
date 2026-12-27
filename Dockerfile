@@ -10,5 +10,4 @@ FROM alpine:3.21
 WORKDIR /app
 COPY --from=builder /app/server server
 COPY --from=builder /app/web ./web
-COPY wait-for-it.sh .
 ENTRYPOINT ["./server"]
